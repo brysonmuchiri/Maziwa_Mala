@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Checkout | Maziwa Mala</title>
+        <meta name="description" content="Review your selected dairy items, choose Kutus pickup or Kerugoya delivery, and complete payment via M-Pesa.">
+        <link rel="icon" type="image/jpeg" href="fresh_maziwa_mala.png">
+
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src 'self' https://gstatic.com; img-src 'self' data:;">
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link rel="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="checkout-bg">
+
+    <!-- Clean Navigation Header -->
+     <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <span class="logo-badge">M²</span>
+                <div>
+                    <strong>Maziwa Mala</strong>
+                    <small>Kirinyaga Farm Dairy</small>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+            <li><a href="products.html" class="active">CATALOG</a></li>
+            <li><a href="index.html#story">OUR CRAFT</a></li>
+            
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="cart-link">
+                    🛒 Cart <span id="cart-count">0</span>
+
+                </a>
+            </div>
+        </nav>
+     </header>
+
+     <main class="page-main">
+        <div class="split-checkout-wrapper">
+
+            <!-- LEFT PANEL: Selected Items Only -->
+             <section class="cart-panel">
+                <div class="panel-header">
+                    <h2>Selected Items (<span id="subtotal-count">0</span>)</h2>
+                    <span class="price-col-label">Subtotal</span>
+                </div>
+            <!-- Rendered dynamically by js/shared.js -->
+             <div id="cart-items-container"></div>
+
+             <div class="cart-footer-bar">
+                <a href="products.html" class="btn-outline-sm">Add More Items</a>
+                <div class="total-display">
+                    <span>Grand Total:</span>
+                    <strong id="cart-total">KES 0.00</strong>
+                </div>
+             </div>
+             </section>
+
+             <!-- RIGHT PANEL: Fulfillment & Pochi La Biashara Checkout-->
+              <section class="payment-panel">
+                <h2>Fulfillment &amp; Payment</h2>
+
+                <form id="checkout-form">
+                    <!-- Fulfillment Selector -->
+                     <div class="form-group">
+                        <label for="fulfillment-type">How would you like to receive your order? *</label>
+                        <select id="fulfillment-type" required>
+                            <option value="pickup">Station Pickup in Kutus (Free)</option>
+                            <option value="delivery">Doorstep Delivery in Kerugoya (+KES 50 extra)</option>
+                        </select>
+                     </div>
+                <!-- Dynamic Fulfillment Note -->
+                 <div class="collection-reminder" id="fulfillment-note">
+                    📍<strong>Station Address:</strong> Samson Highway past Joy Millers, Kutus.
+
+                 </div>
+
+                 <!-- Shown only when Kerugoya Delivery is selected -->
+                  <div id="delivery-address-group" class="form-group hidden">
+                    <label for="delivery-address">Kerugoya Landmark / Building *</label>
+                    <input type="text" id="delivery-address" maxlength="100" placeholder="e.g.,KCB Building, Kerugoya Town">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="buyer-name">Your Full Name *</label>
+                        <input type="text" id="buyer-name" maxlength="80">
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="buyer-phone">WhatsApp / Call Number *</label>
+                        <input type="tel" id="buyer-phone" maxlength="15" required placeholder="0712345678">
+                    </div>
+                <div class="form-group">
+                    <label for="buyer-county">Your Town / County</label>
+                    <input type="text" id="buyer-county" maxlength="60">
+                </div>
+                </div>
+              <div id="collector-toggle-wrapper" class="form-group">
+              <label>
+                <input type="checkbox" id="same-collector" checked> I will collect the order myself
+              </label>
+              <div id="collector-fields" class="hidden" style="margin-top: 10px;">
+                <input type="text" id="collector-name" placeholder="Collector Full Name" style="margin-bottom: 8px;">
+                <input type="tel" id="collector-phone" placeholder="Collector Phone (07...)">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label id="date-label" for="pickup-date">Pickup Date *</label>
+              <input type="date" id="pickup-date" required>
+            </div>
+
+            <div class="form-group">
+              <label id="time-label" for="pickup-time">Preferred Time *</label>
+              <select id="pickup-time" required>
+                <option value="Morning (8:00 AM - 12:00 PM)">Morning (8:00 AM - 12:00 PM)</option>
+                <option value="Afternoon (12:00 PM - 4:00 PM)">Afternoon (12:00 PM - 4:00 PM)</option>
+                <option value="Evening (4:00 PM - 7:00 PM)">Evening (4:00 PM - 7:00 PM)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="payment-method">Payment Method *</label>
+              <select id="payment-method">
+                <option value="Pay on Handover">Pay via Pochi on Handover</option>
+                <option value="Pay Now (M-Pesa Pochi)">Pay Now (M-Pesa Pochi La Biashara)</option>
+              </select>
+            </div>
+
+            <div id="pochi-instructions-box" class="form-group hidden">
+              <p>Send payment to Pochi La Biashara: <strong>0792707443</strong> <button type="button" id="copy-pochi-btn">Copy</button></p>
+              <label for="mpesa-code">10-Character M-Pesa Confirmation Code *</label>
+              <input type="text" id="mpesa-code" maxlength="10" placeholder="e.g. QWE123RTY4">
+            </div>
+
+                <button type="submit" id="place-order-btn" class="btn btn-primary" style="width: 100%; margin-top: 16px;">
+              Place Order (Pay via Pochi on Handover)
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- Load data.js first, then shared.js -->
+    <script src="js/data.js"></script>
+    <script src="js/shared.js"></script>
+  </body>
+</html>

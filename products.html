@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Products &amp; Wholesale Prices | Maziwa Mala</title>
+    <meta name="description" content="Shop Maziwa Mala (250ml, 500ml, 1L, Wholesale 1L @ KES 100) and Fresh Yoghurt (250ml, 500ml, 1L).">
+    <link rel="icon" type="image/jpeg" href="fresh_maziwa_mala.png">
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src 'self' https://gstatic.com; img-src 'self' data:;">
+
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link rel="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- Sticky Header -->
+ <header class="header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <span class="logo-badge">M²</span>
+            <div>
+                <strong>Maziwa Mala</strong>
+                <small>Kirinyaga Farm Dairy</small>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="products.html" class="active">CATALOG</a></li>
+            <li><a href="index.html#story">OUR CRAFT</a></li>
+            
+        </ul>
+
+        <div class="nav-actions">
+            <a href="cart.html" class="cart-link">
+                🛒 Cart <span id="cart-count">0</span>
+            </a>
+        </div>
+
+    </nav>
+ </header>
+
+ <main class="page-main>"
+    <section class="products-section">
+        <div class="section-heading">
+            <span class="pill-tag">COMPLETE PRICE LIST</span>
+            <h2>Build Your Order</h2>
+            <p>Filter by product type below, add bottles to your cart, and checkout when ready.</p>
+
+            <!-- Interactive Category Filter Tabs -->
+             <div class="filter-tabs" style="justify-content: center; margin-top: 20px;">
+                <button class="tab-btn active" onclick="filterCatalog('All', this)">All items (7)</button>
+                <button class="tab-btn" onclick="filterCatalog('Maziwa Mala', this)">Maziwa Mala</button>
+                <button class="tab-btn" onclick="filterCatalog('Yoghurt', this)">Fresh Yoghurt</button>
+                <button class="tab-btn" onclick="filterCatalog('Wholesale', this)">Wholesale Rate</button>
+             </div>
+
+        </div>
+
+        <!-- Full Filterable Product Grid injected by js/shared.js -->
+         <div class="product-grid" id="all-products"></div>
+
+         <!-- Quick Summary Strip before Checkout -->
+          <div class="about-card" style="margin-top: 40px; padding: 24px;">
+            <p style="margin-bottom: 12px; color: var(--text);">
+                <strong>Ready to complete your order?</strong> Pay via M-Pesa Pochi La Biashara (<code>0792707443</code>) during checkout.
+            </p>
+            <a href="cart.html" class="btn btn-primary">Review Cart &amp; Checkout -></a>
+
+          </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <p>&copy; 2027 Maziwa Mala * Retail &amp; Wholesale Dairy Menu</p>
+    </div>
+</footer>
+
+<div id="toast" class="toast">Added to cart!</div>
+
+<script src="js/data.js"></script>
+<script src="js/shared.js"></script>
+
+</body>
+</html>

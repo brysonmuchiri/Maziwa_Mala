@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Orders Dashboard | Maziwa Mala</title>
+    <!-- Prevent search engines from indexing the admin dashboard -->
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="fresh_maziwa_mala.png">
+
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src 'self' https://gstatic.com; img-src 'self' data:;">
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link rel="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="admin-bg">
+    <div class="admin-layout">
+        <!-- Left Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="index.html" class="logo">
+                <span class="logo-badge">M²</span>
+                <div>
+                    <strong>Maziwa Mala</strong>
+                    <small>Admin Panel</small>
+                </div>
+            </a>
+
+            <nav class="admin-nav">
+                <a href="admin.html" class="active">📋 Orders</a>
+                <a href="products.html">🥛 Storefront Products</a>
+                <a href="cart.html">🛒 Test Checkout</a>
+                <a href="index.html">Back to Website</a>
+            </nav>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="admin-main">
+            <div class="admin-topbar">
+                <h1>Orders</h1>
+                <div class="admin-search">
+                    <input type="text" id="admin-search-input"
+                        placeholder="Search by Order ID, Name, Phone, or M-Pesa Code...">
+                </div>
+            </div>
+
+            <!-- 4 Summary Stat Cards -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card blue">
+                    <div class="stat-icon">📦</div>
+                </div>
+                <strong id="stat-total-orders">0</strong>
+                <span>Total Orders</span>
+            </div>
+    </div>
+    <div class="admin-stat-card green">
+        <div class="stat-icon">✅</div>
+        <div>
+            <strong id="stat-collected-orders">0</strong>
+            <span>Completed</span>
+        </div>
+    </div>
+    <div class="admin-stat-card orange">
+        <div class="stat-icon">⏳</div>
+        <div>
+            <strong id="stat-pending-orders">0</strong>
+            <span>Pending</span>
+        </div>
+    </div>
+    <div class="admin-stat-card purple">
+        <div class="stat-icon">💳</div>
+        <div>
+            <strong id="stat-paid-orders">0</strong>
+            <span>Paid (Pochi)</span>
+        </div>
+    </div>
+    </div>
+
+    <!-- Filter Tabs & Orders Table Card-->
+    <section class="admin-table-card">
+        <div class="table-controls">
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterOrders('All', this)">All</button>
+                <button class="tab-btn" onclick="filterOrders('Pending', this)">Pending</button>
+                <button class="tab-btn" onclick="filterOrders('Collected', this)">Completed</button>
+            </div>
+            <small class="admin-note">Verify M-Pesa SMS on +254792707443 before releasing paid orders</small>
+        </div>
+
+        <div class="table-responsive">
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order Number</th>
+                        <th>Date &amp; Time</th>
+                        <th>Customer &amp; Fulfillment</th>
+                        <th>Items</th>
+                        <th>Status</th>
+                        <th>Cost</th>
+                        <th>Pay Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-orders-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+
+
+    </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/shared.js"></script>
+</body>
+
+</html>
