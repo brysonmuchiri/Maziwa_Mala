@@ -970,6 +970,144 @@ select:focus {
 
     .hero-dual-images img {
         height: 200px;
+        max-height: 200px;
 
+    }
+
+    /* Stacks the Shopping Cart on top and Payment Form Underneath */
+    .split-checkout-wrapper,
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+    .top-notice {
+        font-size: 0.78rem;
+        padding: 8px 12px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .nav-links {
+        display: flex;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+    }
+
+    .nav-actions .btn-sm {
+        display: none;
+    }
+
+    .hero {
+        padding: 32px 16px 24px;
+    }
+
+    .hero h1 {
+        font-size: 2.1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+
+    .stat-item strong {
+        font-size: 1.25rem;
+    }
+
+    .hero-dual-images img {
+        height: 165px;
+        max-height: 165px;
+    }
+
+    /* Stacks two-column form fields (Name + Phone, Date + Time) into full-width rows */
+    .features-row,
+    .footer-content,
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .products-section {
+        padding: 32px 16px 48px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.65rem;
+    }
+
+    .page-main {
+        padding: 16px 12px;
+    }
+
+    .cart-panel,
+    .payment-panel {
+        padding: 20px 16px;
+    }
+
+    .cart-item-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-footer-bar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    /* Prevents iOS Safari from zooming in when tapping inputs */
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    select {
+        font-size: 16px;
+    }
+
+    .admin-main {
+        padding: 20px 16px;
+    }
+
+    .admin-topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-search input {
+        min-width: 100%;
+    }
+
+    .admin-stats-grid {
+        grid-template-columns: 1fr;
     }
 }
