@@ -138,8 +138,8 @@
             <!-- Hero Product Image Card -->
             <div class="hero-image-card">
                 <div class="hero-dual-images">
-                <img src="fresh_maziwa_mala.png" alt="Fresh Maziwa Mala">
-                <img src="yoghurt.jpg" alt="Fresh Yoghurt bottle">
+                <img src="maziwa_mala_1L.png" alt="Fresh Maziwa Mala">
+                <img src="yoghurt_1L.png" alt="Fresh Yoghurt bottle">
                 </div>
             
                 <div class="location-pill">
@@ -196,12 +196,61 @@
 </section>
 </main>
 
+<!-- Customer 5-Star Ratings & Feedback Section -->
+ <section class="reviews-section" id="reviews">
+    <div class="section-heading">
+        <span class="pill-tag">CUSTOMER REVIEWS</span>
+        <h2>Rated 5 Stars Across Kirinyaga &amp; Kenya</h2>
+        <p id="average-rating-display">★★★★★ 5.0 Average Rating</p>
+    </div>
+
+    <div class="reviews-layout">
+        <!-- Left: Leave a 5-Star Review Form -->
+         <div class="review-form-card">
+            <h3>Rate Your Experience</h3>
+            <form id="review-form">
+                <div class="form-group">
+                    <label>Tap to Rate *</label>
+                    <div class="star-picker" id="star-picker">
+                        <button type="button" class="star-btn active" data-rating="1">★</button>
+                        <button type="button" class="star-btn active" data-rating="2">★</button>
+                        <button type="button" class="star-btn active" data-rating="3">★</button>
+                        <button type="button" class="star-btn active" data-rating="4">★</button>
+                        <button type="button" class="star-btn active" data-rating="5">★</button>
+                    </div>
+                    <input type="hidden" id="review-rating-value" value="5">
+                </div>
+
+                <div class="form-group">
+                    <label for="review-name">Your Name *</label>
+                    <input type="text" id="review-name" maxlength="60">
+
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewer-town">Town / Location *</label>
+                    <input type="text" id="reviewer-town" maxlength="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewer-comment">Your Feedback *</label>
+                    <textarea id="review-comment" rows="3" maxlength="250"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Submit 5-Star Feedback</button>
+            </form>
+         </div>
+
+         <div class="reviews-list" id="reviews-list"></div>
+    </div>
+ </section>
+
 <!-- Footer -->
 <footer class="footer">
     <div class="footer-content">
         <div>
-            <strong>Maziwa Mala</strong>
-            <p>Fresh Maziwa Mala &amp; Yoghurt * 100% Natural.</p>
+            <strong>Positive Produce</strong>
+            <p>Dairy Products * 100% Natural.</p>
         </div>
         <div>
             <strong>Quick Links</strong>
@@ -209,7 +258,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2027 Maziwa Mala. All rights reserved.</p>
+            <p>&copy; 2027 Positive Produce. All rights reserved.</p>
         </div>
 
 

@@ -11,7 +11,7 @@ const PRODUCTS = [
         sizeLabel: "1 Litre Bottle * Retail",
         description: "Fresh, creamy, 100% natural Maziwa Mala fermented daily.",
         price: 120,
-        image: "fresh_maziwa_mala.png",
+        image: "maziwa_mala_1L.png",
         badge: ""
     },
     {
@@ -21,7 +21,7 @@ const PRODUCTS = [
         sizeLabel: "500ml Bottle * Retail",
         description: "Convenient 500ml bottle of authentic, natural Maziwa Mala.",
         price: 60,
-        image: "fresh_maziwa_mala.png",
+        image: "maziwa_mala_500ml.png",
         badge: ""
     },
     {
@@ -31,7 +31,7 @@ const PRODUCTS = [
         sizeLabel: "250ml Bottle • Retail",
         description: "Personal-size 250ml bottle for a quick, refreshing drink.",
         price: 30,
-        image: "fresh_maziwa_mala.png",
+        image: "maziwa_mala_250ml.png",
         badge: ""
     },
     {
@@ -41,7 +41,7 @@ const PRODUCTS = [
         sizeLabel: "1 Litre Bottle • Wholesale Rate",
         description: "Wholesale rate at KES 100 per 1L bottle for shops and bulk buyers.",
         price: 100,
-        image: "fresh_maziwa_mala.png",
+        image: "maziwa_mala_wholesale.png",
         badge: "WHOLESALE"
     },
 
@@ -53,7 +53,7 @@ const PRODUCTS = [
         sizeLabel: "1 Litre Bottle • Yoghurt",
         description: "Thick, smooth, and deliciously creamy 1L natural yoghurt.",
         price: 200,
-        image: "yoghurt.jpg",
+        image: "yoghurt_1L.png",
         badge: "YOGHURT"
     },
     {
@@ -63,7 +63,7 @@ const PRODUCTS = [
         sizeLabel: "500ml Bottle • Yoghurt",
         description: "Rich and creamy 500ml yoghurt made from 100% fresh farm milk.",
         price: 100,
-        image: "yoghurt.jpg",
+        image: "yoghurt_500ml.png",
         badge: "YOGHURT"
     },
     {
@@ -73,7 +73,7 @@ const PRODUCTS = [
         sizeLabel: "250ml Bottle • Yoghurt",
         description: "Handy 250ml snack bottle of smooth, fresh yoghurt.",
         price: 50,
-        image: "yoghurt.jpg",
+        image: "yoghurt_250ml.png",
         badge: "YOGHURT"
     },
 
@@ -85,7 +85,7 @@ const PRODUCTS = [
         sizeLabel: "1 Litre * Retail",
         description: "Pure, unskimmed morning farm milk chilled fresh daily.",
         price: 80,
-        image: "milk.jpg",
+        image: "milk_1L.png",
         badge: "MILK"
     },
     {
@@ -95,7 +95,7 @@ const PRODUCTS = [
         sizeLabel: "1 Litre * Wholesale Rate",
         description:  "Wholesale rate at KES 70 per 1L for shops, hotels, and bulk buyers.",
         price: 70,
-        image: "milk.jpg",
+        image: "milk_wholesale.jpeg",
         badge: "WHOLESALE"
     },
 ];
